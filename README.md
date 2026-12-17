@@ -4,6 +4,18 @@ Clone [DialogueSystem](https://github.com/ra1ngo/DialogueSystem) and this reposi
 
 Open **DialogueSystemSandbox** in Unity **6000.5.6f1**. Open [DialogueBasic](Assets/DialogueSystemSandbox/Scenes/DialogueBasic.unity) and enter Play Mode. Press Enter or Space to advance, Escape to cancel, and R to restart.
 
+## Package regression tests
+
+Save scene edits, stop Play Mode and leave this project open in Unity with Pipeline connected. Run from the Sandbox directory in PowerShell with Unity CLI on PATH.
+
+```powershell
+./Run-DialogueTests.ps1
+```
+
+The script refreshes assets, checks Editor readiness and runs both test assemblies sequentially. It rejects failures, skips, missing fixtures and totals below the current baseline (41 Edit Mode, 18 Play Mode). Update the minimums in the script when intentionally changing coverage. Per-run results overwrite `ValidationResults/DialogueSystem.Tests.EditMode.json` and `ValidationResults/DialogueSystem.Tests.PlayMode.json` as each suite finishes.
+
+Alternatively use Window > General > Test Runner and select each DialogueSystem test assembly. These Editor tests use the package prefab without regenerating the demo scenes. The separate demo probes and Windows build below remain available.
+
 ## Speech bubbles
 
 Open [SpeechBubbleBasic](Assets/DialogueSystemSandbox/Scenes/SpeechBubbleBasic.unity) in the same project and enter Play Mode. Both speakers move. The orange speaker leaves the viewport and returns. The demo repeats every ten seconds. Press **R** to replay or **Space** to hide both bubbles until the next cycle.
