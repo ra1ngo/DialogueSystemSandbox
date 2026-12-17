@@ -6,13 +6,15 @@ Open **DialogueSystemSandbox** in Unity **6000.5.6f1**. Open [DialogueBasic](Ass
 
 ## Package regression tests
 
+Use DialogueSystem 0.2.0 or later for this baseline. Completion tests exercise coroutine waits, all four terminal results, independent speakers, cancellation during text events, panel loss and teardown. Status queries retry brief Pipeline disconnects during domain reload. The runner never retries the command that starts a suite.
+
 Save scene edits, stop Play Mode and leave this project open in Unity with Pipeline connected. Run from the Sandbox directory in PowerShell with Unity CLI on PATH.
 
 ```powershell
 ./Run-DialogueTests.ps1
 ```
 
-The script refreshes assets, checks Editor readiness and runs both test assemblies sequentially. It rejects failures, skips, missing fixtures and totals below the current baseline (41 Edit Mode, 18 Play Mode). Update the minimums in the script when intentionally changing coverage. Per-run results overwrite `ValidationResults/DialogueSystem.Tests.EditMode.json` and `ValidationResults/DialogueSystem.Tests.PlayMode.json` as each suite finishes.
+The script refreshes assets, checks Editor readiness and runs both test assemblies sequentially. It rejects failures, skips, missing fixtures and totals below the current baseline (41 Edit Mode, 35 Play Mode). Update the minimums in the script when intentionally changing coverage. Per-run results overwrite `ValidationResults/DialogueSystem.Tests.EditMode.json` and `ValidationResults/DialogueSystem.Tests.PlayMode.json` as each suite finishes.
 
 Alternatively use Window > General > Test Runner and select each DialogueSystem test assembly. These Editor tests use the package prefab without regenerating the demo scenes. The separate demo probes and Windows build below remain available.
 
