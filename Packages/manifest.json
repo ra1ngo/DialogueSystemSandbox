@@ -1,4 +1,5 @@
 {
+  "testables": ["com.ra1ngo.dialogue-system"],
   "dependencies": {
     "com.ra1ngo.dialogue-system": "file:../../DialogueSystem",
     "com.unity.2d.animation": "15.1.0",
