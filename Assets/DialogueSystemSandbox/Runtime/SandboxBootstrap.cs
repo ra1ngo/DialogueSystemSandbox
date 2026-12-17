@@ -18,9 +18,10 @@ namespace DialogueSandbox
             Localization = new SandboxLocalization();
             Controller = new DialogueController(view, Localization, new DialoguePresentationResolver(presentations));
             input.Target = Controller;
+            // Exercise the same early-start contract available to consuming games.
+            if (!System.Array.Exists(System.Environment.GetCommandLineArgs(), a => a == "-dialogueValidation")) StartDemo();
             yield return new WaitUntil(() => view.IsBootstrapped);
             Ready = true;
-            if (!System.Array.Exists(System.Environment.GetCommandLineArgs(), a => a == "-dialogueValidation")) StartDemo();
         }
         public void StartDemo()
         {
