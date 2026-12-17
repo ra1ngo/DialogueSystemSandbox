@@ -62,6 +62,6 @@ function Invoke-DialogueTests($mode, $assembly, $minimum, $fixtures) {
 Wait-DialogueEditor
 Invoke-DialoguePipeline asset refresh | Out-Null
 Invoke-DialogueTests editor DialogueSystem.Tests.EditMode 41 @('DialogueTests','TextTests')
-Invoke-DialogueTests playmode DialogueSystem.Tests.PlayMode 35 @('DialoguePlaybackTests','SpeechBubbleTests')
+Invoke-DialogueTests playmode DialogueSystem.Tests.PlayMode 45 @('DialoguePlaybackTests','SpeechBubbleTests')
 Wait-DialogueEditor
 Write-Host 'DialogueSystem tests passed.'
