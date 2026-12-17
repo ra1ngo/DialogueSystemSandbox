@@ -5,7 +5,12 @@ $output = Join-Path $project 'ValidationResults'
 New-Item -ItemType Directory -Force -Path $output | Out-Null
 
 function Invoke-DialoguePipeline {
-    $json = & unity command --project-path $project --json @args
+    # Domain reload can briefly disconnect Pipeline. Only retry read-only status queries.
+    for ($attempt = 0; $attempt -lt 5; $attempt++) {
+        $json = & unity command --project-path $project --json @args
+        if ($LASTEXITCODE -eq 0 -or $args[1] -ne 'status') { break }
+        Start-Sleep -Seconds 2
+    }
     if ($LASTEXITCODE -ne 0) { throw "Unity command failed: $args" }
     return ($json -join "`n" | ConvertFrom-Json)
 }
@@ -57,6 +62,6 @@ function Invoke-DialogueTests($mode, $assembly, $minimum, $fixtures) {
 Wait-DialogueEditor
 Invoke-DialoguePipeline asset refresh | Out-Null
 Invoke-DialogueTests editor DialogueSystem.Tests.EditMode 41 @('DialogueTests','TextTests')
-Invoke-DialogueTests playmode DialogueSystem.Tests.PlayMode 18 @('DialoguePlaybackTests','SpeechBubbleTests')
+Invoke-DialogueTests playmode DialogueSystem.Tests.PlayMode 35 @('DialoguePlaybackTests','SpeechBubbleTests')
 Wait-DialogueEditor
 Write-Host 'DialogueSystem tests passed.'
