@@ -1,0 +1,17 @@
+# Dialogue System Sandbox
+
+Clone [DialogueSystem](https://github.com/ra1ngo/DialogueSystem) and this repository into sibling directories named `DialogueSystem` and `DialogueSystemSandbox`. Unity resolves the local package from `Packages/manifest.json` using `file:../../DialogueSystem`.
+
+Open **DialogueSystemSandbox** in Unity **6000.5.6f1**. Open [DialogueBasic](Assets/DialogueSystemSandbox/Scenes/DialogueBasic.unity) and enter Play Mode. Press Enter or Space to advance, Escape to cancel, and R to restart.
+
+## Automated validation
+
+Use a separate checkout or save your work and close the project first. The runner **recreates DialogueBasic** and writes screenshots, logs and a Windows development build to the ignored `ValidationResults/` folder. Use Windows with graphics enabled and Windows build support. Run from the Sandbox root in PowerShell.
+
+```powershell
+$unity = "C:\Program Files\Unity\Hub\Editor\6000.5.6f1\Editor\Unity.exe"
+& $unity -batchmode -projectPath $PWD.Path -executeMethod SandboxValidation.Run -dialogueValidation -logFile "$PWD\ValidationResults.log" | Out-Host
+Get-Content ValidationResults/result.txt, ValidationResults/build.txt
+```
+
+The runner exits after Play Mode and the build. Check the exit code and the fresh result files. See [the demo notes](Assets/DialogueSystemSandbox/README.md) for the scope of the probes.
