@@ -4,7 +4,13 @@ Clone [DialogueSystem](https://github.com/ra1ngo/DialogueSystem) and this reposi
 
 Open **DialogueSystemSandbox** in Unity **6000.5.6f1**. Open [DialogueBasic](Assets/DialogueSystemSandbox/Scenes/DialogueBasic.unity) and enter Play Mode. Press Enter or Space to advance, Escape to cancel, and R to restart.
 
-## Automated validation
+## Speech bubbles
+
+Open [SpeechBubbleBasic](Assets/DialogueSystemSandbox/Scenes/SpeechBubbleBasic.unity) in the same project and enter Play Mode. Both speakers move. The orange speaker leaves the viewport and returns. The demo repeats every ten seconds. Press **R** to replay or **Space** to hide both bubbles until the next cycle.
+
+Press **T** in the Game view to execute the 15 runtime checks. The Console should report `SpeechBubble Passed: 15`. The checks cover independent playback, markup, template styling, rendered glyph motion and tint, tracking, edge placement, clipping, return, replacement, dismissal, expiry and disable/enable. The demo restarts afterwards. For CLI automation call `SpeechBubbleChecks.Run()` once the actors exist and read `Result` in Play Mode.
+
+## Automated validation for DialogueBasic
 
 Use a separate checkout or save your work and close the project first. The runner **recreates DialogueBasic** and writes screenshots, logs and a Windows development build to the ignored `ValidationResults/` folder. Use Windows with graphics enabled and Windows build support. Run from the Sandbox root in PowerShell.
 
